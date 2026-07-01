@@ -1,0 +1,185 @@
+# 🌙 Dream Architect
+
+**A multi-agent AI system that transforms your dreams into psychological insights, stories, visual art prompts, and long-term pattern analysis.**
+
+Built for the [Google × Kaggle AI Agents Intensive 2026 Capstone](https://www.kaggle.com/competitions/vibecoding-agents-capstone-project) · Track: Freestyle
+
+[![Kaggle Notebook](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?style=flat&logo=kaggle)](https://www.kaggle.com/code/ayushman1sharma)
+[![YouTube Demo](https://img.shields.io/badge/YouTube-Demo-FF0000?style=flat&logo=youtube)](https://www.youtube.com/@ayushmansharma668)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue?style=flat&logo=python)](https://python.org)
+[![Gemini 2.5 Flash](https://img.shields.io/badge/Gemini-2.5%20Flash-4285F4?style=flat&logo=google)](https://aistudio.google.com)
+
+---
+
+## What it does
+
+You describe a dream in plain language. Four specialized AI agents work together to give you:
+
+| Agent | What it produces |
+|---|---|
+| 🔮 **Symbolism Agent** | Psychological analysis of every symbol in your dream, grounded in Jungian psychology |
+| 📖 **Story Agent** | Your dream rewritten as a beautiful 3-paragraph short story |
+| 🎨 **Art Prompt Agent** | 3 ready-to-use image generation prompts (cinematic, surrealist, anime style) |
+| 🧠 **Memory Agent** | Cross-dream pattern analysis that grows smarter with every entry |
+
+All four outputs are assembled by an **Orchestrator Agent** using the A2A (Agent-to-Agent) communication pattern and rendered as a rich HTML report inside the Kaggle notebook.
+
+---
+
+## Demo
+
+> *"I was flying over a massive city at night, but the buildings were made of glass and glowing from inside with warm golden light. Suddenly I realized I was falling and couldn't stop — but instead of hitting the ground, I landed softly in an ocean that was completely still like a mirror..."*
+
+**Watch the full demo →** [YouTube](https://www.youtube.com/@ayushmansharma668)
+
+**Run it yourself →** [Kaggle Notebook](https://www.kaggle.com/code/ayushman1sharma)
+
+---
+
+## Architecture
+
+```
+User Dream Input (plain text)
+         │
+         ▼
+┌─────────────────────────┐
+│    Orchestrator Agent   │  coordinates pipeline, handles A2A handoffs
+└─────────┬───────────────┘
+          │
+    ┌─────┴──────────────────────────────────────┐
+    │                                             │
+    ▼                                             ▼
+┌──────────────────┐                   ┌──────────────────┐
+│  Symbolism Agent │                   │   Memory Agent   │
+│  symbols, theme, │                   │  reads journal,  │
+│  tone, insight   │                   │  finds patterns  │
+└────────┬─────────┘                   └──────────────────┘
+    passes theme+tone       passes symbols
+    ▼                            ▼
+┌──────────────┐      ┌──────────────────┐
+│  Story Agent │      │ Art Prompt Agent │
+│  3-paragraph │      │ 3 image prompts  │
+│  narrative   │      │ (3 art styles)   │
+└──────┬───────┘      └────────┬─────────┘
+       │                       │
+       └──────────┬────────────┘
+                  ▼
+       ┌──────────────────────┐
+       │  Combined Dream      │
+       │  Report (HTML)       │
+       └──────────┬───────────┘
+                  │
+                  ▼
+       ┌──────────────────────┐
+       │  Dream Journal       │  ← long-term memory, persists all entries
+       └──────────────────────┘
+```
+
+---
+
+## Course concepts demonstrated
+
+This project was built as part of the Google × Kaggle AI Agents Intensive 2026 and demonstrates:
+
+- **Multi-agent architecture** — 1 Orchestrator + 4 specialist sub-agents
+- **A2A communication** — theme, tone, and symbols passed between agents as structured data
+- **Tool use** — structured JSON outputs used as inter-agent interfaces
+- **Long-term memory** — dream journal persists across sessions, Memory Agent reads full history
+- **Session context** — full journal history injected into each Memory Agent call
+- **Observability** — per-agent execution log with timing, session ID, and input tracking
+
+---
+
+## Tech stack
+
+- **Model:** Gemini 2.5 Flash
+- **SDK:** `google-genai` (Google's unified GenAI SDK)
+- **Platform:** Kaggle Notebooks (runs entirely in browser, no local setup needed)
+- **Output:** Custom HTML report rendered inline
+
+---
+
+## How to run
+
+### Option 1 — Kaggle Notebook (recommended, no setup)
+
+1. Go to the [Kaggle Notebook](https://www.kaggle.com/code/ayushman1sharma)
+2. Click **Copy & Edit**
+3. Add your Gemini API key: click the 🔒 lock icon → Add secret → Name: `GEMINI_API_KEY`
+4. **Run All** cells
+5. Edit `YOUR_DREAM` in Cell 7 with your own dream and re-run
+
+### Option 2 — Local
+
+```bash
+git clone https://github.com/ayushman1sharma/dream-architect
+cd dream-architect
+pip install google-genai
+```
+
+Set your API key:
+```bash
+export GEMINI_API_KEY=your_key_here
+```
+
+Get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com).
+
+Then open `dream_architect.py` and run it. Edit the `YOUR_DREAM` variable at the bottom with your own dream.
+
+---
+
+## Sample output
+
+```
+🌙 DREAM ARCHITECT — Orchestrator Starting
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📍 Step 1/4 — Symbolism Analysis
+  🤖 Symbolism Agent is thinking...
+  ✅ Symbolism Agent done in 7.61s
+
+📍 Step 2/4 — Story Generation
+  🤖 Story Agent is thinking...
+  ✅ Story Agent done in 6.29s
+
+📍 Step 3/4 — Art Prompt Generation
+  🤖 Art Prompt Agent is thinking...
+  ✅ Art Prompt Agent done in 8.45s
+
+📍 Step 4/4 — Memory & Pattern Analysis
+  🤖 Memory/Pattern Agent is thinking...
+  ✅ Memory/Pattern Agent done in 1.45s
+
+✅ All agents completed in 23.8s
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+The final output is a full HTML report with dark theme, symbol cards, a short story, image prompts, pattern insights, and an agent execution trace.
+
+---
+
+## Project structure
+
+```
+dream-architect/
+├── dream_architect.py     # Complete single-file implementation
+├── README.md
+└── LICENSE
+```
+
+---
+
+## About
+
+Built by **Ayushman Sharma** — developer, builder, lifelong learner.
+
+- 🎥 YouTube: [@ayushmansharma668](https://www.youtube.com/@ayushmansharma668)
+- 💼 LinkedIn: [Ayushman Sharma](https://www.linkedin.com/in/ayushman-sharma)
+- 📊 Kaggle: [ayushman1sharma](https://www.kaggle.com/ayushman1sharma)
+
+---
+
+## License
+
+MIT — free to use, fork, and build on.
