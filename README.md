@@ -172,10 +172,10 @@ dream-architect/
 
 ## About
 
-Built by **Ayushman Sharma** — developer, builder, lifelong learner.
+Built by **AYUSHMAN SHARMA** — developer, builder, lifelong learner.
 
 - 🎥 YouTube: [@ayushmansharma668](https://www.youtube.com/@ayushmansharma668)
-- 💼 LinkedIn: [Ayushman Sharma](https://www.linkedin.com/in/ayushman-sharma)
+- 💼 LinkedIn: [AYUSHMAN SHARMA](https://www.linkedin.com/in/ayushman-sharma-9b0a1029a)
 - 📊 Kaggle: [ayushman1sharma](https://www.kaggle.com/ayushman1sharma)
 
 ---
