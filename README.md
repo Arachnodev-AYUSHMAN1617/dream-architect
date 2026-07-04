@@ -4,12 +4,11 @@
 
 Built for the [Google × Kaggle AI Agents Intensive 2026 Capstone](https://www.kaggle.com/competitions/vibecoding-agents-capstone-project) · Track: Freestyle
 
-[![Kaggle Notebook](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?style=flat&logo=kaggle)](https://www.kaggle.com/code/ayushman1sharma)
+[![Kaggle Notebook](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?style=flat&logo=kaggle)](https://www.kaggle.com/code/ayushman1sharma/dream-architect-multi-agent-ai-dream-analysis-sys)
 [![YouTube Demo](https://img.shields.io/badge/YouTube-Demo-FF0000?style=flat&logo=youtube)](https://www.youtube.com/@ayushmansharma668)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue?style=flat&logo=python)](https://python.org)
-[![Gemini 2.5 Flash](https://img.shields.io/badge/Gemini-2.5%20Flash-4285F4?style=flat&logo=google)](https://aistudio.google.com)
-
+[![Gemini 3.1 Flash Lite](https://img.shields.io/badge/Gemini-3.1%20Flash%20Lite-4285F4?style=flat&logo=google)](https://aistudio.google.com)
 ---
 
 ## What it does
@@ -28,12 +27,15 @@ All four outputs are assembled by an **Orchestrator Agent** using the A2A (Agent
 ---
 
 ## Demo
-
-> *"I was flying over a massive city at night, but the buildings were made of glass and glowing from inside with warm golden light. Suddenly I realized I was falling and couldn't stop — but instead of hitting the ground, I landed softly in an ocean that was completely still like a mirror..."*
+> *"I was driving a super-cool futuristic car on a wide empty highway at night, 
+> dressed in a suit, feeling like the hero of the moment — sky shining, cool and 
+> breezy, lights all around. Then I reached a wedding venue and saw my deceased 
+> maternal uncle, fully fit and fine, interacting with everyone. The moment my 
+> mind recalled he was no longer alive — I woke up."*
 
 **Watch the full demo →** [YouTube](https://www.youtube.com/@ayushmansharma668)
 
-**Run it yourself →** [Kaggle Notebook](https://www.kaggle.com/code/ayushman1sharma)
+**Run it yourself →** [Kaggle Notebook](https://www.kaggle.com/code/ayushman1sharma/dream-architect-multi-agent-ai-dream-analysis-sys)
 
 ---
 
@@ -93,7 +95,7 @@ This project was built as part of the Google × Kaggle AI Agents Intensive 2026 
 
 ## Tech stack
 
-- **Model:** Gemini 2.5 Flash
+- **Model:** Gemini 3.5 Flash Lite
 - **SDK:** `google-genai` (Google's unified GenAI SDK)
 - **Platform:** Kaggle Notebooks (runs entirely in browser, no local setup needed)
 - **Output:** Custom HTML report rendered inline
